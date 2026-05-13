@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persembahan DAAI SCORE x KOREK API</title>
+    <!-- Library untuk membuat QR Code Otomatis -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <!-- Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --fire-orange: #FF4500;
+            --fire-yellow: #FFD700;
+            --dark-bg: #1a0a00;
+            --card-bg: rgba(30, 15, 5, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Animasi Latar Belakang Api */
+        .bg-fire {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 120%, #ff5e00, #c0392b, transparent 60%),
+                        radial-gradient(circle at 80% 120%, #ff9f43, #e74c3c, transparent 50%),
+                        radial-gradient(circle at 20% 120%, #ff5e00, #c0392b, transparent 50%);
+            animation: firePulse 3s infinite alternate;
+        }
+
+        @keyframes firePulse {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--fire-yellow);
+            text-shadow: 0 0 20px rgba(255, 69, 0, 0.8);
+            margin-bottom: 10px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: fadeInUp 1.5s ease-out 0.3s backwards;
+        }
+
+        .highlight {
+            color: var(--fire-orange);
+            font-weight: 800;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            color: #f0f0f0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1.5s ease-out 0.6s backwards;
+        }
+
+        .cards-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--fire-orange);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 280px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 15px rgba(255, 69, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1.5s ease-out 0.9s backwards;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 69, 0, 0.4), inset 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .card h3 {
+            color: var(--fire-yellow);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .qrcode-container {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, var(--fire-orange), var(--fire-yellow));
+            color: var(--dark-bg);
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        .footer-quote {
+            margin-top: 60px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--fire-yellow);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            animation: fadeInUp 1.5s ease-out 1.2s backwards;
+        }
+
+        .footer-sub {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #ff9f43;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Animasi Umum */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.3rem; }
+            .intro-text { font-size: 1rem; }
+            .card { width: 100%; max-width: 350px; }
+        }
+
+        /* Animasi Partikel Api (CSS Only) */
+        .fire-particle {
+            position: fixed;
+            bottom: -10px;
+            background: var(--fire-yellow);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: rise 3s infinite ease-in;
+            opacity: 0;
+            z-index: -1;
+        }
+
+        @keyframes rise {
+            0% { opacity: 0.8; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-1000px) scale(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Api -->
+    <div class="bg-fire"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <h1>🔥 DAAI SCORE x KOREK API 🔥</h1>
+        <h2>Mempersembahkan Aplikasi Penilaian Berbasis Digital</h2>
+
+        <!-- Teks Penyemangat -->
+        <div class="intro-text">
+            Para Guru, Pahlawan Tanpa Tanda Jasa yang senantiasa mengetik kosmos dengan tinta kebijaksanaan...<br><br>
+            Kalian adalah <span class="highlight">korek api kecil</span> yang menyala di tengah kegelapan, yang dari percik api kecilnya, lahirlah generasi yang membakar semangat untuk meraih masa depan. Kini, giliran kami menyalakan harapan untuk memudahkan langkah kalian.<br><br>
+            Kini, rentetan angka, data, dan evaluasi tak lagi menjadi beban yang memakan waktu. Semua hadir dalam genggaman Anda—cepat, akurat, dan berwawasan. Karena waktu terbaik guru bukanlah untuk menghitung angka di belakang meja, melainkan untuk terus <span class="highlight">menginspirasi di depan kelas!</span>
+        </div>
+
+        <!-- Kartu Akses -->
+        <div class="cards-wrapper">
+            
+            <!-- Kartu Admin -->
+            <div class="card">
+                <h3>👨‍💼 Admin</h3>
+                <p>Penggerak Sistem</p>
+                <div class="qrcode-container" id="qrcode-admin"></div>
+                <br>
+                <a href="https://daaiscorekorekapi-png.github.io/ADMINPAJ2026/" class="btn" target="_blank">Akses Admin</a>
+            </div>
+
+            <!-- Kartu Guru -->
+            <div class="card">
+                <h3>👩‍🏫 Guru</h3>
+                <p>Penyuluh Ilmu & Pembawa Cahaya</p>
+                <div class="qrcode-container" id="qrcode-guru"></div>
+                <br>
+                <a href="https://daaiscorekorekapi-png.github.io/GuruPAJ2026/" class="btn" target="_blank">Akses Guru</a>
+            </div>
+
+            <!-- Kartu Siswa -->
+            <div class="card">
+                <h3>👨‍🎓 Siswa</h3>
+                <p>Pewaris Masa Depan</p>
+                <div class="qrcode-container" id="qrcode-siswa"></div>
+                <br>
+                <a href="https://daaiscorekorekapi-png.github.io/SISWAPAJ2026/" class="btn" target="_blank">Akses Siswa</a>
+            </div>
+
+        </div>
+
+        <!-- Penutup -->
+        <div class="footer-quote">
+            "Tetap menyala, Guru. Tetap menginspirasi. Karena setiap percik usahamu, adalah cahaya yang tak akan pernah padam."
+        </div>
+        <div class="footer-sub">
+            DAAI SCORE x KOREK API<br>
+            Menyalakan Semangat, Memudahkan Langkah.
+        </div>
+    </div>
+
+    <script>
+        // Generate QR Code secara otomatis
+        const qrOptions = {
+            width: 128,
+            height: 128,
+            colorDark : "#1a0a00",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        };
+
+        new QRCode(document.getElementById("qrcode-admin"), {
+            ...qrOptions,
+            text: "https://daaiscorekorekapi-png.github.io/ADMINPAJ2026/"
+        });
+
+        new QRCode(document.getElementById("qrcode-guru"), {
+            ...qrOptions,
+            text: "https://daaiscorekorekapi-png.github.io/GuruPAJ2026/"
+        });
+
+        new QRCode(document.getElementById("qrcode-siswa"), {
+            ...qrOptions,
+            text: "https://daaiscorekorekapi-png.github.io/SISWAPAJ2026/"
+        });
+
+        // Membuat animasi partikel api di background menggunakan Javascript
+        function createFireParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('fire-particle');
+            
+            // Ukuran acak
+            const size = Math.random() * 10 + 5;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            // Posisi acak di bagian bawah layar
+            particle.style.left = `${Math.random() * 100}vw`;
+            
+            // Durasi animasi acak
+            const duration = Math.random() * 3 + 2;
+            particle.style.animationDuration = `${duration}s`;
+            
+            document.body.appendChild(particle);
+            
+            // Hapus partikel setelah animasi selesai
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 1000);
+        }
+
+        // Jalankan pembuatan partikel setiap 200ms
+        setInterval(createFireParticle, 200);
+    </script>
+</body>
+</html>
